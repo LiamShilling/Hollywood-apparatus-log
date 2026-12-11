@@ -871,6 +871,7 @@ render();
   const toks=norm(raw).split(/\s+/).filter(Boolean);if(!toks.length)return[];
   const out=[];
   IDX.forEach(e=>{
+   if(e.ti!==ti)return;
    let sc=0;
    for(const tk of toks){
     const i=e.hay.indexOf(tk);
@@ -889,8 +890,8 @@ render();
   const toks=norm(v).split(/\s+/).filter(Boolean);
   hits=search(v);act=hits.length?0:-1;
   const MAX=40;
-  if(!hits.length)res.innerHTML='<div class="none">Nothing found for “'+esc(v)+'”</div>';
-  else res.innerHTML=hits.slice(0,MAX).map((e,i)=>'<button type="button" role="option" data-k="'+i+'"'+(i===act?' class="act"':'')+'><div class="it">'+mark(e.item,toks)+'</div><div class="wh">'+esc(DATA[e.ti].name)+' · '+esc(SN(e.sn))+' · <b>'+esc(e.id)+'</b> '+esc(e.cn)+'</div></button>').join("")+(hits.length>MAX?'<div class="more">'+(hits.length-MAX)+' more. Keep typing to narrow it down.</div>':"");
+  if(!hits.length)res.innerHTML='<div class="none">Nothing on '+esc(DATA[ti].name)+' for “'+esc(v)+'”</div>';
+  else res.innerHTML=hits.slice(0,MAX).map((e,i)=>'<button type="button" role="option" data-k="'+i+'"'+(i===act?' class="act"':'')+'><div class="it">'+mark(e.item,toks)+'</div><div class="wh">'+esc(SN(e.sn))+' · <b>'+esc(e.id)+'</b> '+esc(e.cn)+'</div></button>').join("")+(hits.length>MAX?'<div class="more">'+(hits.length-MAX)+' more. Keep typing to narrow it down.</div>':"");
   box.classList.add("open");q.setAttribute("aria-expanded","true");
  }
  function close(){box.classList.remove("open");q.setAttribute("aria-expanded","false")}
@@ -926,6 +927,8 @@ render();
  res.addEventListener("click",ev=>{const b=ev.target.closest("button[data-k]");if(b)go(hits[+b.dataset.k])});
  clr.addEventListener("click",()=>{q.value="";box.classList.remove("has");close();q.focus()});
  document.addEventListener("click",ev=>{if(!box.contains(ev.target))close()});
+ const ph=()=>{q.placeholder="Search "+DATA[ti].name+", e.g. AED, bolt cutters"};
+ const _r=render;render=function(){_r();ph();if(box.classList.contains("open"))show()};ph();
 })();
 </script>
 </body>
