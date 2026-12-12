@@ -285,7 +285,7 @@ const DATA=[
 DATA[1].sides=JSON.parse(JSON.stringify(ENG_SIDES));
 DATA[1].sides.Hosebed=DATA[1].sides.Hosebed.map(b=>b.startsWith("H2|")?'H2|Left middle|2|400 ft of 3" supply line':b);
 DATA[1].photos={Hosebed:{src:"img/e73-hosebed.jpg",w:750,h:830,cap:"Engine 73 hosebed (photo). Tap a section",
- spots:[["H1",110,150,115,232],["H2",226,205,150,177],["H3",377,198,152,184],["H4",530,268,92,114],["R1",240,440,266,226]]}};
+ spots:[["H1",110,150,60,232],["H2",172,150,54,232],["H3",229,198,300,184],["H4",530,268,92,114],["R1",240,440,266,226]]}};
 DATA[1].specs=DATA[1].specs.map(r=>r[0]==="Supply lines"?["Supply lines",'400 ft of 3", 1,500 ft of 4"']:r);
 const ART_ENG={low:true,vy:-45,vh:375,wheels:[258,795],ar:72,tr:58,pump:[505,640],body:[640,1050],ladders:true,
  D:[["D1",435,155,60,65,1],["D2",650,60,185,90,2],["D3",650,160,58,92,1],["D4",860,60,180,90,2],["D5",905,165,145,91,1]],
@@ -748,7 +748,7 @@ function viewSVG(t,sn){
  if(ph){
   h='<image href="'+ph.src+'" x="0" y="0" width="'+ph.w+'" height="'+ph.h+'" preserveAspectRatio="none"/>';
   ph.spots.forEach(sp=>{const i=bays.findIndex(b=>b.startsWith(sp[0]+"|"));if(i<0)return;const nm=bays[i].split("|")[1],on=side===sn&&bay===i,x=sp[1],y=sp[2],w=sp[3],hh=sp[4];
-   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+sn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/><rect class="tag" x="'+(x+w/2-26)+'" y="'+(y+6)+'" width="52" height="30" rx="6"/><text x="'+(x+w/2)+'" y="'+(y+28)+'" text-anchor="middle" font-size="22">'+sp[0]+'</text></g>'});
+   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+sn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/><rect class="tag" x="'+(x+w/2-Math.min(52,w-12)/2)+'" y="'+(y+6)+'" width="'+Math.min(52,w-12)+'" height="30" rx="6"/><text x="'+(x+w/2)+'" y="'+(y+28)+'" text-anchor="middle" font-size="'+(w<70?19:22)+'">'+sp[0]+'</text></g>'});
   return '<div class="cap">'+ph.cap+'</div><svg viewBox="0 0 '+ph.w+' '+ph.h+'" role="group" aria-label="'+t.name+' '+sn+'">'+h+'</svg>';
  }
  if(sn==="Front"){
