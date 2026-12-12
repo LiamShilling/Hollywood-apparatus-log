@@ -154,6 +154,12 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @keyframes bayf{50%{fill:var(--yel)}}
 @media (max-width:700px){.srch{padding:8px 0}.srch input{font-size:16px;padding:10px 40px 10px 40px}.srch .mg{left:12px}}
 @media (prefers-reduced-motion:reduce){#bayItems li.hit,.bayzoom .tz.hit,.book g.bay.flash rect{animation:none}}
+.book g.bay.ph rect{fill:rgba(0,0,0,0);stroke:#F2C200;stroke-width:3;stroke-dasharray:8 5}
+.book g.bay.ph:hover rect:not(.tag),.book g.bay.ph.sel rect:not(.tag){fill:rgba(242,194,0,.38);stroke-dasharray:none;stroke-width:4}
+.book g.bay.ph rect.tag{fill:#181C21;stroke:#F2C200;stroke-width:2;stroke-dasharray:none}
+.book g.bay.ph.sel rect.tag{fill:#F2C200}
+.book g.bay.ph text{fill:#fff}.book g.bay.ph.sel text{fill:#000}
+.book g.bay.ph.flash rect:not(.tag){animation:none}
 </style>
 </head>
 <body>
@@ -278,6 +284,8 @@ const DATA=[
 // Engine 73 carries 400 ft of 3" supply (Engine 71 carries 600 ft)
 DATA[1].sides=JSON.parse(JSON.stringify(ENG_SIDES));
 DATA[1].sides.Hosebed=DATA[1].sides.Hosebed.map(b=>b.startsWith("H2|")?'H2|Left middle|2|400 ft of 3" supply line':b);
+DATA[1].photos={Hosebed:{src:"img/e73-hosebed.jpg",w:750,h:830,cap:"Engine 73 hosebed (photo). Tap a section",
+ spots:[["H1",110,150,115,232],["H2",226,205,150,177],["H3",377,198,152,184],["H4",530,268,92,114],["R1",240,440,266,226]]}};
 DATA[1].specs=DATA[1].specs.map(r=>r[0]==="Supply lines"?["Supply lines",'400 ft of 3", 1,500 ft of 4"']:r);
 const ART_ENG={low:true,vy:-45,vh:375,wheels:[258,795],ar:72,tr:58,pump:[505,640],body:[640,1050],ladders:true,
  D:[["D1",435,155,60,65,1],["D2",650,60,185,90,2],["D3",650,160,58,92,1],["D4",860,60,180,90,2],["D5",905,165,145,91,1]],
@@ -736,6 +744,13 @@ function viewSVG(t,sn){
  const a=t.art,bays=t.sides[sn],B=(id,x,y,w,h,o)=>bayG(sn,bays,id,x,y,w,h,o),P=SS("var(--panel)"),N=SS("none"),X=SS("var(--box)");
  let h="",vb="",cap="";
  if(a.kind==="aerial"&&(sn==="Top"||sn==="Rear"))return aerialView(t,sn,B,P,N,X);
+ const ph=t.photos&&t.photos[sn];
+ if(ph){
+  h='<image href="'+ph.src+'" x="0" y="0" width="'+ph.w+'" height="'+ph.h+'" preserveAspectRatio="none"/>';
+  ph.spots.forEach(sp=>{const i=bays.findIndex(b=>b.startsWith(sp[0]+"|"));if(i<0)return;const nm=bays[i].split("|")[1],on=side===sn&&bay===i,x=sp[1],y=sp[2],w=sp[3],hh=sp[4];
+   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+sn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/><rect class="tag" x="'+(x+w/2-26)+'" y="'+(y+6)+'" width="52" height="30" rx="6"/><text x="'+(x+w/2)+'" y="'+(y+28)+'" text-anchor="middle" font-size="22">'+sp[0]+'</text></g>'});
+  return '<div class="cap">'+ph.cap+'</div><svg viewBox="0 0 '+ph.w+' '+ph.h+'" role="group" aria-label="'+t.name+' '+sn+'">'+h+'</svg>';
+ }
  if(sn==="Front"){
   vb="0 0 600 460";cap="Front of truck";
   [[105,115],[242,116],[380,115]].forEach(r=>{h+='<rect '+P+' x="'+r[0]+'" y="22" width="'+r[1]+'" height="16" rx="3"/>'});
