@@ -621,6 +621,7 @@ if(L){const gx=(p1+(p0+p1)/2)/2;o+='<rect '+S("var(--panel)")+' x="'+(gx-9)+'" y
  return h+'</svg>';
 }
 function bayZoom(t,sn,i){
+ return""; // icon tiles turned off: body compartments use the plain list below, like the cab
  const b=t.sides[sn][i],pp=b.split("|"),its=(pp[3]||"").split(";").map(x=>x.trim()).filter(x=>x&&!/^no gear|not added yet/i.test(x));
  if(!its.length)return"";
  return '<div class="bayzoom"><h4>'+pp[0]+' · '+pp[1]+'</h4><div class="tg">'+its.map(x=>{const o=toolIcon(x);return '<div class="tz"><svg viewBox="0 0 40 40">'+iconSVG(o.key,o.arg)+'</svg><span>'+x.replace(/</g,"&lt;")+'</span></div>'}).join("")+'</div></div>';
