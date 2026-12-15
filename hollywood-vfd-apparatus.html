@@ -160,12 +160,96 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .book g.bay.ph.sel rect.tag{fill:#F2C200}
 .book g.bay.ph text{fill:#fff}.book g.bay.ph.sel text{fill:#000}
 .book g.bay.ph.flash rect:not(.tag){animation:none}
+/* ===== Main nav + log pages ===== */
+.mnav{background:var(--ink);position:relative;z-index:31}
+.mnav .wrap{display:flex;gap:4px;padding:8px}
+.mnav a{flex:1 1 0;text-align:center;white-space:nowrap;color:#c9ccd1;text-decoration:none;font:700 19px/1 "Barlow Condensed",sans-serif;padding:12px 10px;border-radius:8px;letter-spacing:.02em}
+.mnav a[aria-current="page"]{background:var(--red);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mnav{background:#0b0e11}}
+.pg[hidden]{display:none!important}
+@media (max-width:420px){.mnav .lg{display:none}.mnav a{font-size:18px;padding:11px 6px}}
+.pg>.card+.card,.pg>.card+.hrow{margin-top:14px}
+.ftab td:first-child{white-space:nowrap}
+.note{background:var(--box);border-left:4px solid var(--yel);padding:10px 14px;border-radius:6px;font-size:14px;color:var(--mute);margin:0 0 16px}
+.ph2{font-size:26px;margin:22px 0 10px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hrow .ph2{margin:0}
+.hctl{display:flex;gap:8px;align-items:center}
+.lbtn{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 12px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.pbtn{border:0;background:var(--red);color:#fff;border-radius:10px;padding:14px 18px;font:700 20px "Barlow Condensed",sans-serif;cursor:pointer;letter-spacing:.02em}
+.pbtn.sec{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.icard{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.icard:hover{border-color:var(--ink)}
+.icard .n{font:800 24px/1.1 "Barlow Condensed",sans-serif}
+.icard .d{font-size:14px;color:var(--mute);margin-top:4px}
+.icard .go{display:inline-block;margin-top:8px;font:700 15px "Barlow Condensed",sans-serif;color:var(--red);letter-spacing:.03em}
+.badge{display:inline-block;font:700 12px/1 Barlow,sans-serif;padding:4px 7px;border-radius:20px;margin-left:6px;vertical-align:2px}
+.badge.ok{background:#1f7a3a;color:#fff}.badge.bad{background:var(--red);color:#fff}.badge.never{background:var(--box);color:var(--mute)}
+.run{margin-top:18px;border:2px solid var(--ink)}
+.run h2{margin-bottom:2px}
+.prog{height:10px;background:var(--box);border-radius:6px;overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:#1f7a3a;transition:width .2s}
+.run .sub{font-size:14px;color:var(--mute)}
+.run .sideh{font:800 20px "Barlow Condensed",sans-serif;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.run details{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--bg)}
+.run summary{cursor:pointer;padding:10px 12px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center;list-style:none}
+.run summary::-webkit-details-marker{display:none}
+.run summary .c{font-size:13px;color:var(--mute);white-space:nowrap}
+.run summary .c.done{color:#1f7a3a;font-weight:700}
+.run .items{padding:0 12px 10px}
+.run .all{font-size:13px;margin:0 0 6px;border:0;background:none;color:var(--red);font-weight:600;cursor:pointer;padding:4px 0}
+.chk{display:flex;gap:12px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:24px;height:24px;flex:0 0 24px;accent-color:#1f7a3a}
+.chk.on span{color:var(--mute);text-decoration:line-through}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frm label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+.frm label i{font-weight:400;color:var(--mute)}
+.frm input,.frm select,.frm textarea,.hctl select,.run input[type=text],.run textarea{font:500 17px Barlow,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%;min-width:0}
+.frm .pbtn{grid-column:1/-1}
+.frm .full{grid-column:1/-1}
+@media (max-width:560px){.frm{grid-template-columns:1fr}}
+.run .meta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.run .meta label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+.run .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.run .acts .pbtn{flex:1 1 160px}
+.hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hent{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hent .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hent .t b{font:800 21px "Barlow Condensed",sans-serif}
+.hent .w{font-size:14px;color:var(--mute)}
+.hent ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.hent .nt{margin-top:6px;font-size:15px;white-space:pre-wrap}
+.hent .del{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline;padding:4px 0;margin-top:4px}
+.empty{color:var(--mute);padding:14px 0}
+.hent details.more summary{cursor:pointer;color:var(--red);font-weight:600;font-size:14px;margin-top:6px}
+.hent details.more ul{margin-top:2px}
+.tank h2{margin-bottom:4px}
+.tank .big{font:800 56px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+.tank .big small{font-size:22px;color:var(--mute);font-weight:700}
+.tank .bar{height:18px;background:var(--box);border-radius:9px;overflow:hidden;margin:8px 0}
+.tank .bar i{display:block;height:100%;background:var(--yel)}
+.tank .bar i.low{background:var(--red)}
+.tank .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tank .tform{display:none;margin-top:12px;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.tank .tform.on{display:flex}
+.tank .tform label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;flex:1 1 140px}
+.tank .tform input{font:500 17px Barlow,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+.ftab{width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;font-size:15px}
+.ftab th,.ftab td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ftab th{font:700 15px "Barlow Condensed",sans-serif;background:var(--box);letter-spacing:.03em}
+.ftab td.num,.ftab th.num{text-align:right;white-space:nowrap}
+.ftab .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;padding:0 4px}
+.fwrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="var(--ink)" stroke-width="1"/></pattern></defs></svg>
-<header><div class="wrap"><h1>Hollywood VFD<br>Apparatus</h1><p>Our trucks, what's on each side, and the specs. Tap a truck, pick a side, tap a compartment.</p></div></header>
+<header><div class="wrap"><h1>Hollywood VFD<br><span id="pgTitle">Apparatus</span></h1><p id="pgSub">Our trucks, what's on each side, and the specs. Tap a truck, pick a side, tap a compartment.</p></div></header>
+<nav class="mnav" aria-label="Main"><div class="wrap"><a href="#apparatus" data-pg="apparatus">Apparatus</a><a href="#inventory" data-pg="inventory">Inventory<span class="lg"> Logs</span></a><a href="#fuel" data-pg="fuel">Fuel<span class="lg"> Logs</span></a></div></nav>
 <main><div class="wrap">
+<section class="pg" id="pg-apparatus">
 <div class="srch" id="srch"><div class="box">
 <svg class="mg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
 <input id="q" type="search" placeholder="Find a tool, e.g. halligan, AED, bolt cutters" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search equipment" aria-controls="sres" aria-expanded="false">
@@ -179,6 +263,33 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 <section class="card"><h2 id="bayTitle"></h2><ul id="bayItems"></ul></section>
 <section class="card"><h2>Specs</h2><dl id="specs"></dl></section>
 </div>
+</section>
+
+<section class="pg" id="pg-inventory" hidden>
+<p class="note">Logs save on this phone or computer only for now. Department-wide logs come once sign-in is set up.</p>
+<h2 class="ph2">Last inventoried</h2>
+<div class="igrid" id="invStatus"></div>
+<div id="invRun"></div>
+<div class="hrow"><h2 class="ph2">Inventory history</h2><button class="lbtn" id="invCsv" type="button">Export CSV</button></div>
+<div id="invHist"></div>
+</section>
+
+<section class="pg" id="pg-fuel" hidden>
+<p class="note">Logs save on this phone or computer only for now. Department-wide logs come once sign-in is set up.</p>
+<section class="card tank" id="tank"></section>
+<section class="card"><h2>Log a fill-up</h2>
+<form id="fuelForm" class="frm" autocomplete="off">
+<label>Apparatus<select id="fApp" required></select></label>
+<label>Gallons<input id="fGal" type="number" inputmode="decimal" step="0.1" min="0.1" required placeholder="e.g. 32.5"></label>
+<label>Mileage <i>(optional)</i><input id="fMi" type="number" inputmode="numeric" min="0" placeholder="Odometer"></label>
+<label>Engine hours <i>(optional)</i><input id="fHr" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Hours"></label>
+<label>Your name<input id="fBy" type="text" required placeholder="Name"></label>
+<label>Date and time<input id="fWhen" type="datetime-local" required></label>
+<button class="pbtn" type="submit">Save fill-up</button>
+</form></section>
+<div class="hrow"><h2 class="ph2">Fuel log</h2><span class="hctl"><select id="fFilter" aria-label="Filter by apparatus"></select><button class="lbtn" id="fuelCsv" type="button">Export CSV</button></span></div>
+<div id="fuelHist"></div>
+</section>
 </div></main>
 <footer><div class="wrap">Specs and equipment lists come from the department apparatus book and public articles. Members should confirm before use. Compartment layouts are added by members.</div></footer>
 <script>
@@ -949,6 +1060,176 @@ render();
  document.addEventListener("click",ev=>{if(!box.contains(ev.target))close()});
  const ph=()=>{q.placeholder="Search "+DATA[ti].name+", e.g. AED, bolt cutters"};
  const _r=render;render=function(){_r();ph();if(box.classList.contains("open"))show()};ph();
+})();
+</script>
+<script>
+// ===== Main tabs + Inventory Logs + Fuel Logs =====
+(function(){
+ const $$=id=>document.getElementById(id);
+ const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const store={get(k,d){try{const v=localStorage.getItem("hvfd."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("hvfd."+k,JSON.stringify(v));return true}catch(e){toast("Couldn't save on this device");return false}}};
+ function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+ const fmtD=ms=>new Date(ms).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+ const fmtDT=ms=>new Date(ms).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ function csv(name,rows){const body=rows.map(r=>r.map(c=>{c=String(c==null?"":c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+ // ---------- tabs ----------
+ const PAGES={apparatus:["Apparatus","Our trucks, what's on each side, and the specs. Tap a truck, pick a side, tap a compartment."],
+  inventory:["Inventory Logs","Check off every item, truck by truck. Anything left unchecked gets logged as missing."],
+  fuel:["Fuel Logs","Log every fill-up at the station pump and keep track of what's left in the tank."]};
+ function show(){
+  let pg=location.hash.replace("#","");if(!PAGES[pg])pg="apparatus";
+  Object.keys(PAGES).forEach(k=>{$$("pg-"+k).hidden=k!==pg});
+  document.querySelectorAll(".mnav a").forEach(a=>{if(a.dataset.pg===pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $$("pgTitle").textContent=PAGES[pg][0];$$("pgSub").textContent=PAGES[pg][1];
+  document.title="Hollywood VFD "+PAGES[pg][0];
+  if(pg==="apparatus"&&typeof render==="function")render();
+  if(pg==="inventory")inv();
+  if(pg==="fuel")fuel();
+ }
+ window.addEventListener("hashchange",()=>{show();window.scrollTo(0,0)});
+
+ // ---------- inventory ----------
+ const SIDE_N=k=>(k==="Driver"||k==="Officer")?k+" side":k;
+ function invList(ti){
+  const out=[];const t=DATA[ti];
+  Object.keys(t.sides).forEach(sn=>t.sides[sn].forEach(b=>{const p=b.split("|");
+   const items=(p[3]||"").split(";").map(x=>x.trim()).filter(x=>x&&!/^no gear listed|not added yet/i.test(x));
+   if(items.length)out.push({sn:sn,id:p[0],cn:p[1],items:items})}));
+  return out;
+ }
+ let run=store.get("invDraft",null);
+ function inv(){
+  const logs=store.get("invLogs",[]);
+  $$("invStatus").innerHTML=DATA.map((t,i)=>{
+   const last=logs.filter(l=>l.truck===t.name).sort((a,b)=>b.t-a.t)[0];
+   const total=invList(i).reduce((n,c)=>n+c.items.length,0);
+   const badge=!last?'<span class="badge never">Never</span>':(last.missing.length?'<span class="badge bad">'+last.missing.length+' missing</span>':'<span class="badge ok">All present</span>');
+   return '<button class="icard" type="button" data-ti="'+i+'"><div class="n">'+esc(t.name)+badge+'</div><div class="d">'+(last?fmtD(last.t)+' · by '+esc(last.by):'No inventory logged yet')+'</div><div class="d">'+total+' items</div><span class="go">'+(run&&run.ti===i?'CONTINUE INVENTORY ›':'START INVENTORY ›')+'</span></button>';
+  }).join("");
+  drawRun();drawInvHist();
+ }
+ $$("invStatus").addEventListener("click",e=>{const b=e.target.closest(".icard");if(!b)return;const ti=+b.dataset.ti;
+  if(run&&run.ti!==ti&&Object.keys(run.on).length&&!confirm("You have an unfinished inventory on "+DATA[run.ti].name+". Drop it and start "+DATA[ti].name+"?"))return;
+  if(!run||run.ti!==ti)run={ti:ti,on:{},by:store.get("name",""),notes:""};
+  store.set("invDraft",run);inv();setTimeout(()=>$$("invRun").scrollIntoView({behavior:"smooth",block:"start"}),30)});
+ function drawRun(){
+  const el=$$("invRun");if(!run){el.innerHTML="";return}
+  const list=invList(run.ti),total=list.reduce((n,c)=>n+c.items.length,0),done=Object.keys(run.on).length;
+  let h='<section class="card run"><h2>Inventory: '+esc(DATA[run.ti].name)+'</h2><div class="sub" id="invCount">'+done+' of '+total+' checked</div><div class="prog"><i id="invBar" style="width:'+(total?done/total*100:0)+'%"></i></div><div class="sub">Tap each item you find on the truck. Anything left unchecked is logged as missing.</div>';
+  let lastSide="";
+  list.forEach((c,ci)=>{
+   if(c.sn!==lastSide){h+='<div class="sideh">'+esc(SIDE_N(c.sn))+'</div>';lastSide=c.sn}
+   const n=c.items.filter((_,ii)=>run.on[c.sn+"|"+c.id+"|"+ii]).length;
+   h+='<details data-ci="'+ci+'"'+(n<c.items.length?' open':'')+'><summary><span>'+esc(c.id)+' · '+esc(c.cn)+'</span><span class="c'+(n===c.items.length?' done':'')+'">'+n+'/'+c.items.length+'</span></summary><div class="items"><button class="all" type="button" data-all="'+ci+'">Check all</button>';
+   c.items.forEach((it,ii)=>{const k=c.sn+"|"+c.id+"|"+ii,on=!!run.on[k];
+    h+='<label class="chk'+(on?' on':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span>'+esc(it)+'</span></label>'});
+   h+='</div></details>';
+  });
+  h+='<div class="meta"><label>Your name<input type="text" id="invBy" value="'+esc(run.by)+'" placeholder="Name"></label><label>Notes <span style="font-weight:400;color:var(--mute)">(optional)</span><textarea id="invNotes" rows="3" placeholder="Damaged gear, things moved, etc.">'+esc(run.notes)+'</textarea></label></div>';
+  h+='<div class="acts"><button class="pbtn" type="button" id="invSave">Save inventory</button><button class="pbtn sec" type="button" id="invCancel">Cancel</button></div></section>';
+  el.innerHTML=h;
+ }
+ function recount(){
+  const list=invList(run.ti),total=list.reduce((n,c)=>n+c.items.length,0),done=Object.keys(run.on).length;
+  $$("invCount").textContent=done+" of "+total+" checked";$$("invBar").style.width=(total?done/total*100:0)+"%";
+  document.querySelectorAll("#invRun details").forEach(d=>{const c=list[+d.dataset.ci],n=c.items.filter((_,ii)=>run.on[c.sn+"|"+c.id+"|"+ii]).length,s=d.querySelector("summary .c");s.textContent=n+"/"+c.items.length;s.classList.toggle("done",n===c.items.length)});
+ }
+ $$("invRun").addEventListener("change",e=>{const cb=e.target.closest("input[data-k]");if(!cb)return;
+  if(cb.checked)run.on[cb.dataset.k]=1;else delete run.on[cb.dataset.k];cb.closest(".chk").classList.toggle("on",cb.checked);store.set("invDraft",run);recount()});
+ $$("invRun").addEventListener("input",e=>{if(e.target.id==="invBy")run.by=e.target.value;if(e.target.id==="invNotes")run.notes=e.target.value;store.set("invDraft",run)});
+ $$("invRun").addEventListener("click",e=>{
+  const a=e.target.closest("[data-all]");
+  if(a){const d=a.closest("details");d.querySelectorAll("input[data-k]").forEach(cb=>{cb.checked=true;run.on[cb.dataset.k]=1;cb.closest(".chk").classList.add("on")});store.set("invDraft",run);recount();return}
+  if(e.target.id==="invCancel"){if(Object.keys(run.on).length&&!confirm("Drop this inventory? Your checks won't be saved."))return;run=null;store.set("invDraft",null);inv();return}
+  if(e.target.id==="invSave"){
+   const by=(run.by||"").trim();if(!by){toast("Put your name in first");$$("invBy").focus();return}
+   const list=invList(run.ti),missing=[];let total=0;
+   list.forEach(c=>c.items.forEach((it,ii)=>{total++;if(!run.on[c.sn+"|"+c.id+"|"+ii])missing.push(c.id+" "+c.cn+": "+it)}));
+   if(missing.length&&!confirm(missing.length+" item"+(missing.length>1?"s are":" is")+" unchecked and will be logged as missing. Save anyway?"))return;
+   const logs=store.get("invLogs",[]);logs.push({id:uid(),truck:DATA[run.ti].name,t:Date.now(),by:by,total:total,missing:missing,notes:(run.notes||"").trim()});
+   if(!store.set("invLogs",logs))return;store.set("name",by);
+   run=null;store.set("invDraft",null);inv();toast("Inventory saved");window.scrollTo({top:0,behavior:"smooth"});
+  }
+ });
+ function drawInvHist(){
+  const logs=store.get("invLogs",[]).sort((a,b)=>b.t-a.t);
+  $$("invHist").innerHTML=!logs.length?'<p class="empty">No inventories logged yet.</p>':'<div class="hist">'+logs.map(l=>'<div class="hent"><div class="t"><b>'+esc(l.truck)+(l.missing.length?'<span class="badge bad">'+l.missing.length+' missing</span>':'<span class="badge ok">All present</span>')+'</b><span class="w">'+fmtDT(l.t)+' · '+esc(l.by)+'</span></div>'+(l.missing.length?(l.missing.length>6?'<ul>'+l.missing.slice(0,5).map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><details class="more"><summary>Show all '+l.missing.length+' missing</summary><ul>'+l.missing.slice(5).map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul></details>':'<ul>'+l.missing.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul>'):'')+(l.notes?'<div class="nt">'+esc(l.notes)+'</div>':'')+'<button class="del" type="button" data-del="'+esc(l.id)+'">Delete</button></div>').join("")+'</div>';
+ }
+ $$("invHist").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b||!confirm("Delete this inventory log?"))return;store.set("invLogs",store.get("invLogs",[]).filter(l=>l.id!==b.dataset.del));inv()});
+ $$("invCsv").addEventListener("click",()=>{const logs=store.get("invLogs",[]).sort((a,b)=>b.t-a.t);if(!logs.length){toast("Nothing to export yet");return}
+  csv("inventory-log.csv",[["Date","Apparatus","By","Items","Missing count","Missing items","Notes"]].concat(logs.map(l=>[fmtDT(l.t),l.truck,l.by,l.total,l.missing.length,l.missing.join("; "),l.notes])))});
+
+ // ---------- fuel ----------
+ const APPS=DATA.map(t=>t.name).concat(["Utility / other"]);
+ const nowLocal=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+ let fuelInit=false;
+ function tankLevel(){
+  const ev=store.get("fuelLog",[]).slice().sort((a,b)=>a.t-b.t);let lvl=null;
+  ev.forEach(e=>{if(e.type==="set")lvl=e.gal;else if(e.type==="delivery")lvl=(lvl||0)+e.gal;else if(e.type==="fill"&&lvl!=null)lvl-=e.gal;e.after=lvl});
+  return {lvl:lvl,ev:ev};
+ }
+ function fuel(){
+  if(!fuelInit){fuelInit=true;
+   $$("fApp").innerHTML='<option value="">Pick one</option>'+APPS.map(a=>'<option>'+esc(a)+'</option>').join("");
+   $$("fFilter").innerHTML='<option value="">All apparatus</option>'+APPS.map(a=>'<option>'+esc(a)+'</option>').join("");
+   $$("fBy").value=store.get("name","");
+  }
+  $$("fWhen").value=nowLocal();
+  drawTank();drawFuelHist();
+ }
+ function drawTank(){
+  const cap=store.get("tankCap",null),{lvl,ev}=tankLevel();
+  const lastDel=ev.filter(e=>e.type==="delivery").pop();
+  let h='<h2>Station fuel tank</h2>';
+  if(lvl==null)h+='<p class="sub" style="color:var(--mute)">Not tracking yet. Set the current tank level or log a delivery to start.</p>';
+  else{const pct=cap?Math.max(0,Math.min(100,lvl/cap*100)):null;
+   h+='<div class="big">'+Math.round(lvl).toLocaleString()+' <small>gal left'+(cap?' of '+cap.toLocaleString():'')+'</small></div>';
+   if(cap)h+='<div class="bar"><i class="'+(pct<25?'low':'')+'" style="width:'+pct+'%"></i></div>';
+   h+='<div style="font-size:14px;color:var(--mute)">'+(lastDel?'Last delivery '+fmtD(lastDel.t)+' ('+lastDel.gal.toLocaleString()+' gal)':'No deliveries logged')+'</div>'}
+  h+='<div class="acts"><button class="lbtn" type="button" data-tf="delivery">Log a delivery</button><button class="lbtn" type="button" data-tf="set">Set tank level</button><button class="lbtn" type="button" data-tf="cap">Tank size</button></div>';
+  h+='<form class="tform" id="tForm"><label id="tLbl">Gallons<input id="tVal" type="number" inputmode="decimal" step="0.1" min="0" required></label><button class="pbtn" type="submit" style="padding:10px 16px;font-size:18px">Save</button><button class="lbtn" type="button" id="tX">Cancel</button></form>';
+  $$("tank").innerHTML=h;
+ }
+ let tMode=null;
+ $$("tank").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tf]");
+  if(b){tMode=b.dataset.tf;const f=$$("tForm");f.classList.add("on");
+   $$("tLbl").firstChild.textContent={delivery:"Gallons delivered",set:"Gallons in the tank right now",cap:"Tank holds (gallons)"}[tMode];
+   $$("tVal").value=tMode==="cap"?(store.get("tankCap","")||""):"";$$("tVal").focus();return}
+  if(e.target.id==="tX"){$$("tForm").classList.remove("on");tMode=null}
+ });
+ $$("tank").addEventListener("submit",e=>{e.preventDefault();const v=parseFloat($$("tVal").value);if(!(v>=0)){toast("Enter a number");return}
+  if(tMode==="cap"){if(!(v>0)){toast("Enter the tank size");return}store.set("tankCap",v);toast("Tank size saved")}
+  else{const log=store.get("fuelLog",[]);log.push({id:uid(),type:tMode,gal:v,t:Date.now(),by:store.get("name","")});store.set("fuelLog",log);toast(tMode==="set"?"Tank level set":"Delivery logged")}
+  tMode=null;drawTank();drawFuelHist()});
+ $$("fuelForm").addEventListener("submit",e=>{e.preventDefault();
+  const app=$$("fApp").value,gal=parseFloat($$("fGal").value),by=$$("fBy").value.trim(),when=new Date($$("fWhen").value).getTime();
+  if(!app){toast("Pick the apparatus");return}if(!(gal>0)){toast("Enter the gallons");return}if(!by){toast("Put your name in");return}if(!when){toast("Check the date");return}
+  const nowMs=Date.now();const t=Math.abs(when-nowMs)<60000?nowMs:when;
+  const mi=$$("fMi").value,hr=$$("fHr").value;
+  const log=store.get("fuelLog",[]);log.push({id:uid(),type:"fill",app:app,gal:gal,mi:mi?+mi:null,hr:hr?+hr:null,by:by,t:t});
+  if(!store.set("fuelLog",log))return;store.set("name",by);
+  $$("fGal").value="";$$("fMi").value="";$$("fHr").value="";$$("fApp").value="";$$("fWhen").value=nowLocal();
+  toast("Fill-up saved: "+gal+" gal, "+app);drawTank();drawFuelHist()});
+ $$("fFilter").addEventListener("change",drawFuelHist);
+ function drawFuelHist(){
+  const f=$$("fFilter").value,{ev}=tankLevel();
+  const rows=ev.slice().reverse().filter(e=>!f||e.app===f);
+  if(!rows.length){$$("fuelHist").innerHTML='<p class="empty">Nothing logged'+(f?' for '+esc(f):'')+' yet.</p>';return}
+  const fills=rows.filter(e=>e.type==="fill"),tot=fills.reduce((n,e)=>n+e.gal,0);
+  $$("fuelHist").innerHTML='<div class="fwrap"><table class="ftab"><thead><tr><th>When</th><th>Apparatus</th><th class="num">Gal</th><th class="num">Miles</th><th class="num">Hours</th><th>By</th><th class="num">Tank after</th><th></th></tr></thead><tbody>'+rows.map(e=>{
+   const what=e.type==="fill"?esc(e.app):(e.type==="delivery"?'<b>Delivery</b>':'<b>Tank level set</b>');
+   const g=e.type==="fill"?'−'+e.gal:(e.type==="delivery"?'+'+e.gal:'='+e.gal);
+   return '<tr><td>'+new Date(e.t).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+(new Date(e.t).getFullYear()!==new Date().getFullYear()?' '+new Date(e.t).getFullYear():'')+'</td><td>'+what+'</td><td class="num">'+g+'</td><td class="num">'+(e.mi!=null?e.mi.toLocaleString():'')+'</td><td class="num">'+(e.hr!=null?e.hr:'')+'</td><td>'+esc(e.by||'')+'</td><td class="num">'+(e.after!=null?Math.round(e.after).toLocaleString():'')+'</td><td><button class="x" type="button" data-fdel="'+esc(e.id)+'" aria-label="Delete entry">×</button></td></tr>'}).join("")+'</tbody></table></div>'+(fills.length?'<p class="sub" style="color:var(--mute);font-size:14px;margin-top:8px">'+fills.length+' fill-up'+(fills.length>1?'s':'')+', '+(Math.round(tot*10)/10)+' gal total'+(f?' for '+esc(f):'')+'</p>':'');
+ }
+ $$("fuelHist").addEventListener("click",e=>{const b=e.target.closest("[data-fdel]");if(!b||!confirm("Delete this fuel entry?"))return;store.set("fuelLog",store.get("fuelLog",[]).filter(x=>x.id!==b.dataset.fdel));drawTank();drawFuelHist()});
+ $$("fuelCsv").addEventListener("click",()=>{const {ev}=tankLevel();if(!ev.length){toast("Nothing to export yet");return}
+  csv("fuel-log.csv",[["Date","Type","Apparatus","Gallons","Mileage","Engine hours","By","Tank after (gal)"]].concat(ev.slice().reverse().map(e=>[fmtDT(e.t),e.type==="fill"?"Fill-up":e.type==="delivery"?"Delivery":"Tank level set",e.app||"",e.gal,e.mi==null?"":e.mi,e.hr==null?"":e.hr,e.by||"",e.after==null?"":Math.round(e.after)])))});
+
+ show();
 })();
 </script>
 </body>
