@@ -868,6 +868,18 @@ function hoseArt(x,t,b,txt){
  return o;
 }
 const esc2=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+/* label that always fits inside its box: shrink, or turn sideways for tall skinny boxes */
+function fitTag(tg,x,y,w,hh,K){
+ const L=Math.max(tg.length,1),cw=.62,pad=4*K,base=22*K,cx=x+w/2;
+ const fH=Math.min(base,(w-2*pad-6*K)/(L*cw),(hh-2*pad)/1.35);
+ const fV=Math.min(base,(hh-2*pad-6*K)/(L*cw),(w-2*pad)/1.35);
+ if(fV>fH*1.15&&hh>w){
+  const f=fV,tl=L*cw*f+6*K,th=f*1.35,cy=y+pad+tl/2;
+  return '<rect class="tag" x="'+(cx-th/2)+'" y="'+(y+pad)+'" width="'+th+'" height="'+tl+'" rx="'+(4*K)+'"/><text transform="rotate(-90 '+cx+' '+cy+')" x="'+cx+'" y="'+(cy+f*.36)+'" text-anchor="middle" font-size="'+f+'">'+esc2(tg)+'</text>';
+ }
+ const f=Math.max(fH,6),tl=Math.min(L*cw*f+6*K,w-2*pad),th=f*1.35;
+ return '<rect class="tag" x="'+(cx-tl/2)+'" y="'+(y+pad)+'" width="'+tl+'" height="'+th+'" rx="'+(4*K)+'"/><text x="'+cx+'" y="'+(y+pad+th/2+f*.36)+'" text-anchor="middle" font-size="'+f+'">'+esc2(tg)+'</text>';
+}
 function viewSVG(t,sn){
  const a=t.art,bays=t.sides[sn],B=(id,x,y,w,h,o)=>bayG(sn,bays,id,x,y,w,h,o),P=SS("var(--panel)"),N=SS("none"),X=SS("var(--box)");
  let h="",vb="",cap="";
@@ -876,7 +888,7 @@ function viewSVG(t,sn){
   h='<image href="'+ph.src+'" x="0" y="0" width="'+ph.w+'" height="'+ph.h+'" preserveAspectRatio="none"/>';
   const K=Math.max(1,ph.w/750);
   ph.spots.forEach(sp=>{const tg=sp[5]||sp[0],tw=Math.max(30,tg.length*12+14)*K,ssn=sp[6]||sn,bl=sp[6]?(t.sides[sp[6]]||[]):bays;const i=bl.findIndex(b=>b.startsWith(sp[0]+"|"));if(i<0)return;const nm=sp[6]?sp[6]:bl[i].split("|")[1],on=side===ssn&&bay===i,x=sp[1],y=sp[2],w=sp[3],hh=sp[4];
-   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+ssn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/><rect class="tag" x="'+(x+w/2-tw/2)+'" y="'+(y+6*K)+'" width="'+tw+'" height="'+(30*K)+'" rx="'+(6*K)+'"/><text x="'+(x+w/2)+'" y="'+(y+28*K)+'" text-anchor="middle" font-size="'+((w<70*K?19:22)*K)+'">'+esc2(tg)+'</text></g>'});
+   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+ssn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/>'+fitTag(tg,x,y,w,hh,K)+'</g>'});
   return '<div class="cap">'+ph.cap+(ph.w/ph.h>2.2?' <span class="swipe">(swipe to see the whole truck)</span>':'')+'</div>'+(ph.w/ph.h>2.2?'<div class="phwrap"><svg class="phw" style="--pw:'+Math.round(ph.w/ph.h*250)+'px"':'<svg')+' viewBox="0 0 '+ph.w+' '+ph.h+'" role="group" aria-label="'+t.name+' '+sn+'">'+h+'</svg>'+(ph.w/ph.h>2.2?'</div>':'');
  }
  if(a.kind==="aerial"&&(sn==="Top"||sn==="Rear"))return aerialView(t,sn,B,P,N,X);
