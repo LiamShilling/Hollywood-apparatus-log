@@ -163,6 +163,9 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .book .phwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .book .phwrap svg.phw{width:var(--pw)!important;max-width:none!important;max-height:none!important}
 @media (min-width:900px){.book .phwrap svg.phw{width:100%!important}}
+.phx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.pbx{border:2px dashed #F2C200;background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 12px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.pbx.sel{background:#F2C200;color:#000;border-style:solid}
 .cap .swipe{font-size:13px;font-weight:500;color:var(--mute)}
 @media (min-width:900px){.cap .swipe{display:none}}
 /* ===== Main nav + log pages ===== */
@@ -411,8 +414,8 @@ DATA[1].photos={Hosebed:{src:"img/e73-hosebed.jpg",w:750,h:830,cap:"Engine 73 ho
 DATA[4].photos={Rear:{src:"img/t7-rear.jpg",w:780,h:540,cap:"Truck 7 rear (photo). Tap a ladder",
  spots:[["TL",20,4,715,96,"Tiller"],["HK",50,250,76,185,"Hooks"],["L1",126,190,42,210,"16"],["L2",169,190,42,210,"16"],["L3",213,268,42,218,"20"],["L4",256,233,69,253,"28"],["L5",326,233,71,256,"35"],
  ["L6",450,233,72,256,"35"],["L7",523,233,74,243,"28"],["L8",598,268,42,218,"20"],["L9",641,190,44,296,"16"],["OT",686,290,54,112,"Attic"]]}};
-DATA[0].photos={Driver:{src:"img/e71-driver.jpg",w:1000,h:949,cap:"Engine 71 driver side (photo). Tap a compartment",spots:[["D1", 705, 265, 65, 182], ["OS", 778, 100, 65, 136], ["D2", 200, 594, 290, 140], ["D3", 555, 604, 235, 130], ["D5", 200, 759, 100, 130], ["D4", 640, 759, 140, 120]]},Officer:{src:"img/e71-officer.jpg",w:1000,h:299,cap:"Engine 71 officer side (photo). Tap a compartment",spots:[["O1", 602, 137, 34, 107], ["O2", 401, 153, 67, 93], ["O3", 34, 153, 155, 107], ["RK", 48, 123, 417, 35, "Standpipe racks"], ["C1", 541, 56, 49, 66, "Crosslays", "Crosslays"], ["OS", 16, 53, 487, 66, "Ladders"]]}};
-Object.assign(DATA[1].photos,{Driver:{src:"img/e73-driver.jpg",w:1000,h:922,cap:"Engine 73 driver side (photo). Tap a compartment",spots:[["D1", 642, 235, 127, 165], ["OS", 769, 38, 58, 135], ["D2", 41, 470, 397, 211], ["D3", 507, 470, 315, 211], ["D5", 27, 703, 132, 186], ["D4", 611, 709, 293, 192]]},Officer:{src:"img/e73-officer.jpg",w:1000,h:325,cap:"Engine 73 officer side (photo). Tap a compartment",spots:[["O1", 570, 168, 59, 100], ["O2", 364, 165, 64, 98], ["O3", 8, 156, 170, 103], ["RK", 31, 127, 402, 33, "Standpipe racks"], ["C1", 521, 72, 46, 82, "Crosslays", "Crosslays"], ["OS", 15, 62, 469, 64, "Ladders"]]},Front:{src:"img/e73-front.jpg",w:1000,h:889,cap:"Engine 73 front (photo). Tap a section",spots:[["F1", 500, 652, 435, 111], ["F2", 120, 689, 380, 148]]}});
+DATA[0].photos={Driver:{src:"img/e71-driver.jpg",w:1000,h:949,cap:"Engine 71 driver side (photo). Tap a compartment",spots:[["D1", 705, 265, 65, 182], ["C1", 778, 100, 65, 136, "Crosslay", "Crosslays"], ["D2", 200, 594, 290, 140], ["D3", 555, 604, 235, 130], ["D5", 200, 759, 100, 130], ["D4", 640, 759, 140, 120]]},Officer:{src:"img/e71-officer.jpg",w:1000,h:299,cap:"Engine 71 officer side (photo). Tap a compartment",spots:[["O1", 602, 137, 34, 107], ["O2", 401, 153, 67, 93], ["O3", 34, 153, 155, 107], ["RK", 48, 123, 417, 35, "Standpipe racks"], ["C2", 541, 56, 49, 66, "Crosslay", "Crosslays"], ["OS", 16, 53, 487, 66, "Ladders"]]}};
+Object.assign(DATA[1].photos,{Driver:{src:"img/e73-driver.jpg",w:1000,h:922,cap:"Engine 73 driver side (photo). Tap a compartment",spots:[["D1", 642, 235, 127, 165], ["C1", 769, 38, 58, 135, "Crosslay", "Crosslays"], ["D2", 41, 470, 397, 211], ["D3", 507, 470, 315, 211], ["D5", 27, 703, 132, 186], ["D4", 611, 709, 293, 192]]},Officer:{src:"img/e73-officer.jpg",w:1000,h:325,cap:"Engine 73 officer side (photo). Tap a compartment",spots:[["O1", 570, 168, 59, 100], ["O2", 364, 165, 64, 98], ["O3", 8, 156, 170, 103], ["RK", 31, 127, 402, 33, "Standpipe racks"], ["C2", 521, 72, 46, 82, "Crosslay", "Crosslays"], ["OS", 15, 62, 469, 64, "Ladders"]]},Front:{src:"img/e73-front.jpg",w:1000,h:889,cap:"Engine 73 front (photo). Tap a section",spots:[["F1", 500, 652, 435, 111], ["F2", 120, 689, 380, 148]]}});
 DATA[1].specs=DATA[1].specs.map(r=>r[0]==="Supply lines"?["Supply lines",'400 ft of 3", 1,500 ft of 4"']:r);
 const ART_ENG={low:true,vy:-45,vh:375,wheels:[258,795],ar:72,tr:58,pump:[505,640],body:[640,1050],ladders:true,
  D:[["D1",435,155,60,65,1],["D2",650,60,185,90,2],["D3",650,160,58,92,1],["D4",860,60,180,90,2],["D5",905,165,145,91,1]],
@@ -887,9 +890,11 @@ function viewSVG(t,sn){
  if(ph){
   h='<image href="'+ph.src+'" x="0" y="0" width="'+ph.w+'" height="'+ph.h+'" preserveAspectRatio="none"/>';
   const K=Math.max(1,ph.w/750);
-  ph.spots.forEach(sp=>{const tg=sp[5]||sp[0],tw=Math.max(30,tg.length*12+14)*K,ssn=sp[6]||sn,bl=sp[6]?(t.sides[sp[6]]||[]):bays;const i=bl.findIndex(b=>b.startsWith(sp[0]+"|"));if(i<0)return;const nm=sp[6]?sp[6]:bl[i].split("|")[1],on=side===ssn&&bay===i,x=sp[1],y=sp[2],w=sp[3],hh=sp[4];
-   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+ssn+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/>'+fitTag(tg,x,y,w,hh,K)+'</g>'});
-  return '<div class="cap">'+ph.cap+(ph.w/ph.h>2.2?' <span class="swipe">(swipe to see the whole truck)</span>':'')+'</div>'+(ph.w/ph.h>2.2?'<div class="phwrap"><svg class="phw" style="--pw:'+Math.round(ph.w/ph.h*250)+'px"':'<svg')+' viewBox="0 0 '+ph.w+' '+ph.h+'" role="group" aria-label="'+t.name+' '+sn+'">'+h+'</svg>'+(ph.w/ph.h>2.2?'</div>':'');
+  ph.spots.forEach(sp=>{const tg=sp[5]||sp[0],tw=Math.max(30,tg.length*12+14)*K,ssn=sp[6]||sn,bl=sp[6]?(t.sides[sp[6]]||[]):bays;const i=bl.findIndex(b=>b.startsWith(sp[0]+"|"));if(i<0)return;const nm=sp[6]?sp[6]:bl[i].split("|")[1],on=sp[6]?(!!peek&&peek.s===ssn&&peek.i===i):(!peek&&side===ssn&&bay===i),x=sp[1],y=sp[2],w=sp[3],hh=sp[4];
+   h+='<g class="bay ph'+(on?" sel":"")+'" data-s="'+sn+'" data-i="'+i+'"'+(sp[6]?' data-ps="'+ssn+'"':'')+' tabindex="0" role="button" aria-label="'+sp[0]+' '+nm+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="6"/>'+fitTag(tg,x,y,w,hh,K)+'</g>'});
+  const have=new Set(ph.spots.filter(sp=>!sp[6]).map(sp=>sp[0]));
+  const chips=bays.map((b,i)=>[b,i]).filter(([b])=>!have.has(b.split("|")[0])).map(([b,i])=>{const pp=b.split("|");return '<button type="button" class="pbx'+(!peek&&side===sn&&bay===i?' sel':'')+'" data-s="'+sn+'" data-i="'+i+'">'+esc2(pp[0])+' · '+esc2(pp[1])+'</button>'}).join("");
+  return '<div class="cap">'+ph.cap+(ph.w/ph.h>2.2?' <span class="swipe">(swipe to see the whole truck)</span>':'')+'</div>'+(ph.w/ph.h>2.2?'<div class="phwrap"><svg class="phw" style="--pw:'+Math.round(ph.w/ph.h*250)+'px"':'<svg')+' viewBox="0 0 '+ph.w+' '+ph.h+'" role="group" aria-label="'+t.name+' '+sn+'">'+h+'</svg>'+(ph.w/ph.h>2.2?'</div>':'')+(chips?'<div class="phx"><span>Also on this side:</span>'+chips+'</div>':'');
  }
  if(a.kind==="aerial"&&(sn==="Top"||sn==="Rear"))return aerialView(t,sn,B,P,N,X);
  if(sn==="Front"){
@@ -982,8 +987,9 @@ function viewSVG(t,sn){
 }
 let bedOpen=false,bedAnim=false,sideOpen=null,sideAnim=false;
 function openFx(el){const k=el.dataset.s+":"+el.dataset.i;sideAnim=sideOpen!==k;sideOpen=k}
-function wire(tk){tk.querySelectorAll("g.ld").forEach(el=>{const go=e=>{e.stopPropagation();tk.querySelectorAll("g.ld.pick").forEach(o=>o.classList.remove("pick"));el.classList.add("pick");const t=tk.querySelector(".ladtip");if(t)t.textContent=el.dataset.n};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}});tk.querySelectorAll("g.bay").forEach(el=>{const go=()=>{side=el.dataset.s;bay=+el.dataset.i;const lb=el.getAttribute("aria-label")||"";if(side==="Rear"&&/^B1 /.test(lb)){bedAnim=!bedOpen;bedOpen=true}else if(side==="Rear"&&/^TL /.test(lb)){bedOpen=false}openFx(el);render();bedAnim=false;sideAnim=false};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
+function wire(tk){tk.querySelectorAll("g.ld").forEach(el=>{const go=e=>{e.stopPropagation();tk.querySelectorAll("g.ld.pick").forEach(o=>o.classList.remove("pick"));el.classList.add("pick");const t=tk.querySelector(".ladtip");if(t)t.textContent=el.dataset.n};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e)}}});tk.querySelectorAll("g.bay,button.pbx").forEach(el=>{const go=()=>{if(el.dataset.ps){peek={s:el.dataset.ps,i:+el.dataset.i,from:ti+":"+side};render();return}peek=null;side=el.dataset.s;bay=+el.dataset.i;const lb=el.getAttribute("aria-label")||"";if(side==="Rear"&&/^B1 /.test(lb)){bedAnim=!bedOpen;bedOpen=true}else if(side==="Rear"&&/^TL /.test(lb)){bedOpen=false}openFx(el);render();bedAnim=false;sideAnim=false};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
 function one(tk,t,sn){tk.textContent="";tk.className="book one"+(sn==="Top"?" wide":"")+(t.art.W>1100?" xl":"");tk.innerHTML=viewSVG(t,sn);wire(tk)}
+let peek=null;
 function render(){
  const sc=document.querySelector(".stage"),sl=sc?sc.scrollLeft:0;setTimeout(()=>{if(sc)sc.scrollLeft=sl},0);
  const t=DATA[ti];
@@ -1006,7 +1012,9 @@ function render(){
  if(t.art&&(side==="Driver"||side==="Officer")&&!hasPh)book(tk,t);
  if(t.art&&(VIEWS.includes(side)||hasPh))one(tk,t,side);
  $("hint").textContent=t.name+" · "+t.role+" · "+((side==="Driver"||side==="Officer")?side+" side":side);
- const cur=bays[bay];$("bayTitle").textContent=cur.id+": "+cur.name;
+ if(peek&&peek.from!==ti+":"+side)peek=null;
+ let cur=bays[bay];if(peek&&t.sides[peek.s]&&t.sides[peek.s][peek.i]){const pp=t.sides[peek.s][peek.i].split("|");cur={id:pp[0],name:pp[1],items:pp[3].split(";").map(x=>x.trim())}}
+ $("bayTitle").textContent=cur.id+": "+cur.name;
  const ul=$("bayItems");ul.textContent="";cur.items.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
  const sp=$("specs");sp.textContent="";t.specs.forEach(r=>{const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=r[0];b.textContent=r[1];sp.append(a,b)});
 }
@@ -1059,7 +1067,7 @@ render();
  function close(){box.classList.remove("open");q.setAttribute("aria-expanded","false")}
  function setAct(n){const bs=res.querySelectorAll("button");if(!bs.length)return;act=(n+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle("act",i===act));bs[act].scrollIntoView({block:"nearest"})}
  function go(e){
-  ti=e.ti;side=e.sn;bay=e.bi;
+  peek=null;ti=e.ti;side=e.sn;bay=e.bi;
   sideOpen=e.sn+":"+e.bi;sideAnim=true;
   if(e.sn==="Rear"&&e.id==="B1"){bedAnim=!bedOpen;bedOpen=true}else if(e.sn==="Rear")bedOpen=false;
   render();bedAnim=false;sideAnim=false;
