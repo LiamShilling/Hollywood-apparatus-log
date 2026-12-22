@@ -412,7 +412,7 @@ DATA[1].sides=JSON.parse(JSON.stringify(ENG_SIDES));
 DATA[1].sides.Driver=DATA[1].sides.Driver.map(b=>b.startsWith("OS|")?"OS|Outside|2|10' hard sleeve; wheel chock (2X)":b);
 // Engine 71 D1 only carries the ABC extinguisher
 DATA[0].sides=JSON.parse(JSON.stringify(ENG_SIDES));
-DATA[0].sides.Driver=DATA[0].sides.Driver.map(b=>b.startsWith("D1|")?"D1|Extinguisher|1|ABC extinguisher":b);
+DATA[0].sides.Driver=DATA[0].sides.Driver.map(b=>b.startsWith("D1|")?"D1|Extinguisher|1|ABC extinguisher":b.startsWith("OS|")?"OS|Outside|2|10' hard sleeve; wheel chock (2X)":b);
 DATA[1].sides.Hosebed=DATA[1].sides.Hosebed.map(b=>b.startsWith("H2|")?'H2|Left middle|2|400 ft of 3" supply line':b);
 DATA[1].photos={Hosebed:{src:"img/e73-hosebed.jpg",w:750,h:830,cap:"Engine 73 hosebed (photo). Tap a section",
  spots:[["H1",110,150,60,232],["H2",172,150,54,232],["H3",229,198,300,184],["H4",530,268,92,114],["R1",240,440,266,226]]}};
