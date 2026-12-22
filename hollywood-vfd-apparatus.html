@@ -408,6 +408,8 @@ const DATA=[
 ];
 // Engine 73 carries 400 ft of 3" supply (Engine 71 carries 600 ft)
 DATA[1].sides=JSON.parse(JSON.stringify(ENG_SIDES));
+// Engine 73 driver side outside: only the hard sleeve and chocks
+DATA[1].sides.Driver=DATA[1].sides.Driver.map(b=>b.startsWith("OS|")?"OS|Outside|2|10' hard sleeve; wheel chock (2X)":b);
 // Engine 71 D1 only carries the ABC extinguisher
 DATA[0].sides=JSON.parse(JSON.stringify(ENG_SIDES));
 DATA[0].sides.Driver=DATA[0].sides.Driver.map(b=>b.startsWith("D1|")?"D1|Extinguisher|1|ABC extinguisher":b);
